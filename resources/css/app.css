@@ -1,0 +1,499 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/* ==========================================================================
+   Trysocio Brand Theme Tokens — Derived Directly From Official Logo
+   Logo Primary Blue: #3a5b9c | Logo Crimson Red: #ed1c24
+   ========================================================================== */
+:root {
+    --bg-base: #050812;
+    --bg-elevated: #091024;
+    --bg-surface: rgba(11, 18, 38, 0.76);
+    --bg-surface-hover: rgba(17, 28, 56, 0.88);
+
+    --brand-primary: #3a5b9c;       /* Exact Logo Cobalt Blue */
+    --brand-primary-bright: #5c84d6;
+    --brand-secondary: #5378c7;     /* Luminous Royal Blue */
+    --brand-accent: #ed1c24;        /* Exact Logo Crimson Red */
+    --brand-accent-bright: #ff4d54;
+    --brand-glow: rgba(58, 91, 156, 0.38);
+    --brand-glow-red: rgba(237, 28, 36, 0.28);
+
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --border-subtle: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.18);
+}
+
+@theme {
+    --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --color-brand-blue: #3a5b9c;
+    --color-brand-blue-light: #7da2f0;
+    --color-brand-red: #ed1c24;
+    --color-brand-red-light: #ff5c62;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        background-color: var(--bg-base);
+        color: var(--text-primary);
+    }
+
+    body {
+        font-family: var(--font-sans);
+        background-color: var(--bg-base);
+        color: var(--text-primary);
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-display {
+        font-family: var(--font-display);
+        letter-spacing: -0.025em;
+    }
+}
+
+/* Ambient multi-layer dark gradient canvas tuned to #3a5b9c & #ed1c24 */
+.bg-agency-canvas {
+    background-color: var(--bg-base);
+    background-image:
+        radial-gradient(ellipse 82% 56% at 12% -8%, rgba(58, 91, 156, 0.36), transparent 62%),
+        radial-gradient(ellipse 65% 48% at 90% 10%, rgba(237, 28, 36, 0.16), transparent 56%),
+        radial-gradient(ellipse 75% 58% at 50% 100%, rgba(58, 91, 156, 0.24), transparent 66%),
+        linear-gradient(180deg, #050812 0%, #080f22 48%, #050812 100%);
+}
+
+/* Subtle architectural grid overlay */
+.bg-grid-pattern {
+    background-size: 56px 56px;
+    background-image:
+        linear-gradient(to right, rgba(125, 162, 240, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(125, 162, 240, 0.04) 1px, transparent 1px);
+}
+
+/* Glassmorphic surfaces */
+.glass-card {
+    background: linear-gradient(145deg, rgba(13, 21, 45, 0.8), rgba(7, 11, 24, 0.7));
+    border: 1px solid var(--border-subtle);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.glass-card-hover:hover {
+    transform: translateY(-4px);
+    border-color: rgba(125, 162, 240, 0.42);
+    box-shadow:
+        0 20px 45px -18px rgba(0, 0, 0, 0.8),
+        0 0 34px -10px var(--brand-glow),
+        0 0 24px -12px var(--brand-glow-red);
+}
+
+/* Brand gradient text & buttons */
+.text-brand-gradient {
+    background: linear-gradient(110deg, #ffffff 0%, #a8c4ff 48%, #ff666c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.text-accent-gradient {
+    background: linear-gradient(100deg, var(--brand-primary-bright), #8fb0f7 45%, var(--brand-accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.btn-brand {
+    background: linear-gradient(120deg, var(--brand-primary) 0%, #4d74c4 48%, var(--brand-accent) 100%);
+    background-size: 165% 100%;
+    color: #ffffff;
+    box-shadow: 0 10px 30px -8px rgba(58, 91, 156, 0.55), 0 6px 20px -10px rgba(237, 28, 36, 0.45);
+    transition: background-position 0.35s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.btn-brand:hover {
+    background-position: 100% 0;
+    transform: translateY(-1px);
+    box-shadow: 0 14px 36px -6px rgba(237, 28, 36, 0.5), 0 8px 24px -8px rgba(58, 91, 156, 0.55);
+}
+
+.btn-ghost-dark {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-ghost-dark:hover {
+    background: rgba(58, 91, 156, 0.16);
+    border-color: rgba(237, 28, 36, 0.55);
+    transform: translateY(-1px);
+}
+
+/* Top scroll progress bar */
+.scroll-progress-track {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 60;
+    pointer-events: none;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.scroll-progress-fill {
+    height: 100%;
+    width: 100%;
+    transform-origin: left center;
+    transform: scaleX(0);
+    background: linear-gradient(90deg, var(--brand-primary), #6c93e3, var(--brand-accent));
+    box-shadow: 0 0 14px rgba(237, 28, 36, 0.75);
+    will-change: transform;
+}
+
+/* Floating modern navbar elevation */
+.site-header {
+    transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.site-header.is-scrolled .floating-nav-shell {
+    background-color: rgba(5, 8, 18, 0.9);
+    border-color: rgba(125, 162, 240, 0.25);
+    box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.9), 0 0 28px -14px rgba(58, 91, 156, 0.45);
+}
+
+/* Interactive cursor spotlight on modern cards */
+.spotlight-card {
+    position: relative;
+}
+
+.spotlight-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(125, 162, 240, 0.14),
+        rgba(237, 28, 36, 0.07) 40%,
+        transparent 75%
+    );
+}
+
+.spotlight-card:hover::after {
+    opacity: 1;
+}
+
+/* Sticky 3D Card Stack Animation */
+.stack-deck-3d {
+    perspective: 1600px;
+}
+
+.stack-card {
+    position: sticky;
+    top: calc(5.5rem + var(--stack-index, 0) * 16px);
+    transform-origin: top center;
+    transform:
+        perspective(1400px)
+        rotateX(var(--stack-rx, 0deg))
+        scale(var(--stack-scale, 1))
+        translate3d(0, var(--stack-y, 0px), var(--stack-z, 0px));
+    filter: brightness(var(--stack-bright, 1));
+    background: linear-gradient(160deg, rgba(16, 26, 56, 0.88), rgba(6, 10, 22, 0.92) 70%);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-top: 1px solid rgba(125, 162, 240, 0.35);
+    box-shadow:
+        0 -20px 50px -18px rgba(0, 0, 0, 0.9),
+        0 30px 70px -22px rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    will-change: transform, filter;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stack-card.is-stack-active {
+    border-top-color: rgba(255, 92, 98, 0.55);
+    box-shadow:
+        0 -20px 50px -18px rgba(0, 0, 0, 0.9),
+        0 30px 75px -18px rgba(58, 91, 156, 0.42),
+        0 0 42px -18px rgba(237, 28, 36, 0.3);
+}
+
+/* 3D Scroll-Driven Perspective Stage & Floating Media */
+.stage-3d {
+    perspective: 1500px;
+    transform-style: preserve-3d;
+}
+
+[data-scroll-3d] {
+    transform-style: preserve-3d;
+    transform:
+        perspective(1300px)
+        rotateX(var(--s3d-rx, 0deg))
+        rotateY(var(--s3d-ry, 0deg))
+        translate3d(0, var(--s3d-ty, 0px), var(--s3d-tz, 0px))
+        scale(var(--s3d-scale, 1));
+    will-change: transform;
+}
+
+[data-tilt-3d] {
+    transform-style: preserve-3d;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+.hero-3d-mask {
+    -webkit-mask-image: radial-gradient(circle at center, #000 50%, rgba(0, 0, 0, 0.75) 66%, transparent 92%);
+    mask-image: radial-gradient(circle at center, #000 50%, rgba(0, 0, 0, 0.75) 66%, transparent 92%);
+}
+
+@keyframes levitate-3d {
+    0%, 100% {
+        transform: translate3d(0, 0, 0);
+    }
+    50% {
+        transform: translate3d(0, -12px, 0);
+    }
+}
+
+.hero-3d-levitate {
+    animation: levitate-3d 6s ease-in-out infinite;
+}
+
+.float-layer-z {
+    transform: translateZ(42px);
+}
+
+/* Open Editorial Hairline Accent (replaces heavy 4-sided boxes) */
+.editorial-rule {
+    height: 1px;
+    background: linear-gradient(90deg, rgba(125, 162, 240, 0.5), rgba(237, 28, 36, 0.4), transparent);
+}
+
+[data-parallax-img] {
+    will-change: transform;
+    transform: scale(1.1);
+}
+
+/* Scroll reveal variants */
+[data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    filter: blur(4px);
+    transition:
+        opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        filter 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+    will-change: opacity, transform, filter;
+}
+
+[data-reveal='left'] {
+    transform: translate3d(-36px, 0, 0);
+}
+
+[data-reveal='right'] {
+    transform: translate3d(36px, 0, 0);
+}
+
+[data-reveal='scale'] {
+    transform: scale(0.93) translate3d(0, 18px, 0);
+}
+
+[data-reveal='clip'] {
+    transform: translate3d(0, 24px, 0);
+    filter: blur(2px);
+}
+
+[data-reveal].is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+    transition-delay: 0ms;
+}
+
+/* Workflow section animated milestone nodes & active card highlight */
+@keyframes pulse-ring {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(237, 28, 36, 0.45), 0 0 14px rgba(58, 91, 156, 0.65);
+    }
+    50% {
+        box-shadow: 0 0 0 7px rgba(237, 28, 36, 0), 0 0 22px rgba(237, 28, 36, 0.75);
+    }
+}
+
+.workflow-node {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.workflow-node.is-active {
+    transform: scale(1.18);
+    border-color: rgba(255, 92, 98, 0.85);
+    background: linear-gradient(135deg, var(--brand-primary), var(--brand-accent));
+    animation: pulse-ring 2.2s ease-in-out infinite;
+}
+
+.workflow-card.is-visible {
+    transition:
+        opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.workflow-card.is-step-active {
+    border-color: rgba(125, 162, 240, 0.45);
+    box-shadow:
+        0 18px 42px -18px rgba(0, 0, 0, 0.85),
+        0 0 28px -8px rgba(58, 91, 156, 0.45),
+        0 0 18px -10px rgba(237, 28, 36, 0.35);
+}
+
+.workflow-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 25%, rgba(125, 162, 240, 0.08) 45%, rgba(237, 28, 36, 0.08) 55%, transparent 75%);
+    transform: translateX(-110%);
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.workflow-card.is-step-active::before,
+.workflow-card:hover::before {
+    transform: translateX(110%);
+}
+
+/* Hero SVG growth curve draw animation */
+@keyframes draw-growth-curve {
+    from {
+        stroke-dashoffset: 460;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes fade-in-fill {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.growth-curve-path {
+    stroke-dasharray: 460;
+    stroke-dashoffset: 460;
+    animation: draw-growth-curve 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+}
+
+.growth-area-fill {
+    opacity: 0;
+    animation: fade-in-fill 1.1s ease 0.55s forwards;
+}
+
+/* Infinite smooth marquee ticker */
+@keyframes marquee-scroll {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 34s linear infinite;
+    will-change: transform;
+}
+
+.marquee-wrapper:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+/* Parallax ambient glow helper */
+[data-parallax] {
+    will-change: transform;
+    transition: transform 0.08s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    [data-reveal],
+    [data-reveal='left'],
+    [data-reveal='right'],
+    [data-reveal='scale'] {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        transition: none;
+    }
+
+    .growth-curve-path {
+        stroke-dashoffset: 0;
+        transition: none;
+    }
+
+    .growth-area-fill {
+        opacity: 1;
+        transition: none;
+    }
+
+    .marquee-track {
+        animation: none;
+    }
+}
+
+/* ==========================================================================
+   Admin Console Utility Classes (Isolated to /admin)
+   ========================================================================== */
+.admin-input {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background-color: rgba(8, 13, 28, 0.78);
+    padding: 0.65rem 0.9rem;
+    font-size: 0.875rem;
+    color: #f8fafc;
+    outline: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.admin-input:focus {
+    border-color: #7da2f0;
+    background-color: rgba(12, 20, 42, 0.95);
+}
+
+.admin-input::placeholder {
+    color: #64748b;
+}
+
+.admin-label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: #cbd5e1;
+}
